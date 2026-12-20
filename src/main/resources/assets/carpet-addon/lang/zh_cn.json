@@ -1,8 +1,9 @@
 {
-  "carpetaddon.category.example": "Carpet Addon",
+  "carpetaddon.category.fft": "FFT",
+  "carpetaddon.category.example": "示例",
   "carpetaddon.category.feature": "功能",
   "carpetaddon.rule.enableExampleFeature.name": "启用示例功能",
-  "carpetaddon.rule.enableExampleFeature.desc": "Carpet Addon 的无害示例布尔规则。",
+  "carpetaddon.rule.enableExampleFeature.desc": "DeepForgeT's Carpet Addition (DFT) 的无害示例布尔规则。",
   "carpetaddon.rule.enableExampleFeature.extra.0": "此规则仅用于演示附属的设置模板。",
   "carpetaddon.rule.exampleFeatureLimit.name": "示例功能上限",
   "carpetaddon.rule.exampleFeatureLimit.desc": "带可选值的无害示例整数规则。",

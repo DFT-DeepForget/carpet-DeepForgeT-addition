@@ -1,8 +1,8 @@
-# carpet-DeepForgeT-addition
+# carpet-DeepForgeT-addition (DFT)
 
 **中文** | [English](README_en.md)
 
-Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：`carpet-addon`。
+Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：`carpet-addon`，简称 DFT。
 
 ## 前置
 
@@ -14,6 +14,8 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - Minecraft 1.21.11 · Fabric Loader ≥ 0.19.3
 
 ## 功能
+
+所有规则归入独立分类 **FFT**（`/carpetaddon list fft`）。
 
 ### 假人加入/退出消息
 给 Carpet 假人的加入/退出消息加上“假的”和“由 xxx 召唤”信息。

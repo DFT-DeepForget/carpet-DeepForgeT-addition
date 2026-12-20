@@ -1,8 +1,8 @@
-# carpet-DeepForgeT-addition
+# carpet-DeepForgeT-addition (DFT)
 
 [中文](README.md) | **English**
 
-A Carpet Mod addon for Minecraft 1.21.11 (Fabric). Mod id: `carpet-addon`.
+A Carpet Mod addon for Minecraft 1.21.11 (Fabric). Mod id: `carpet-addon`, short name DFT.
 
 ## Requirements
 
@@ -14,6 +14,8 @@ A Carpet Mod addon for Minecraft 1.21.11 (Fabric). Mod id: `carpet-addon`.
 - Minecraft 1.21.11 · Fabric Loader ≥ 0.19.3
 
 ## Features
+
+All rules belong to the dedicated **FFT** category (`/carpetaddon list fft`).
 
 ### Fake player join/leave messages
 Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..." info.

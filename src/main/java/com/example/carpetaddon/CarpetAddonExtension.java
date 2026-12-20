@@ -27,8 +27,8 @@ import java.util.Map;
 public class CarpetAddonExtension implements CarpetExtension {
     /** manager identifier：命令名 / 翻译 key 前缀 / 配置文件名的前缀 */
     public static final String MANAGER_ID = "carpetaddon";
-    /** 显示名（/carpetaddon 输出中显示） */
-    public static final String FANCY_NAME = "Carpet Addon";
+    /** 显示名（/carpetaddon 输出中显示），DFT 为简称 */
+    public static final String FANCY_NAME = "DeepForgeT's Carpet Addition (DFT)";
 
     private static final Gson GSON = new GsonBuilder().setLenient().create();
     private static final Type TRANSLATION_MAP_TYPE = new TypeToken<Map<String, String>>() {
