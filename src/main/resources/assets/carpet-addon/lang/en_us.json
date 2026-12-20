@@ -1,0 +1,10 @@
+{
+  "carpetaddon.category.example": "Carpet Addon",
+  "carpetaddon.category.feature": "Feature",
+  "carpetaddon.rule.enableExampleFeature.name": "Enable Example Feature",
+  "carpetaddon.rule.enableExampleFeature.desc": "A harmless example boolean rule for Carpet Addon.",
+  "carpetaddon.rule.enableExampleFeature.extra.0": "This rule only demonstrates the addon settings template.",
+  "carpetaddon.rule.exampleFeatureLimit.name": "Example Feature Limit",
+  "carpetaddon.rule.exampleFeatureLimit.desc": "A harmless example integer rule with allowed options.",
+  "carpetaddon.rule.exampleFeatureLimit.extra.0": "Allowed values: 1, 2, 4, 8."
+}

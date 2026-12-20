@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.example.carpetaddon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ItemStackMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

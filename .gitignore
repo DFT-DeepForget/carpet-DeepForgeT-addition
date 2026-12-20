@@ -1,0 +1,23 @@
+﻿# Gradle / Loom build outputs
+.gradle/
+build/
+run/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local tooling / scratch
+.tools/
+.mcdev/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

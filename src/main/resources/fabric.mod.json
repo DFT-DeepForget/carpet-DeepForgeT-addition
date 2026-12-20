@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-addon",
+  "version": "${version}",
+  "name": "Carpet Addon",
+  "description": "A Carpet Mod addon template for Minecraft 1.21.11.",
+  "authors": ["Carpet Addon"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.carpetaddon.CarpetAddon"]
+  },
+  "mixins": ["carpet-addon.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "carpet": ">=1.4.194",
+    "fabric-api": "*"
+  }
+}
