@@ -15,5 +15,10 @@
   "carpet.rule.inventorySyncAsync.name": "物品栏同步后台发包",
   "carpet.rule.inventorySyncAsync.desc": "把定期兜底同步的物品栏全量包交给后台线程发送，减少主线程占用。",
   "carpet.rule.inventorySyncAsync.extra.0": "快照仍在主线程生成，即时同步仍在主线程处理（避免与原版更新包乱序）",
-  "carpet.rule.inventorySyncAsync.extra.1": "关闭后所有同步都在主线程调用原版同步"
+  "carpet.rule.inventorySyncAsync.extra.1": "关闭后所有同步都在主线程调用原版同步",
+  "carpet.rule.quickCraftEasyPlaceEntities.name": "QuickCraft 轻松放置实体",
+  "carpet.rule.quickCraftEasyPlaceEntities.desc": "允许装了 QuickCraft 的客户端按投影右键放置实体；服务端重新校验距离、实体数据与材料，成功生成时才扣除材料。",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.0": "客户端需要 QuickCraft（投影功能还需要 Litematica），服务端只需本附属",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.1": "客户端只有收到协议版本匹配且 enabled=true 的能力包后才会拦截实体右键",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "服务端不接受客户端提供的材料描述：材料按实体 NBT 从玩家背包重新计算并合并等价物品"
 }

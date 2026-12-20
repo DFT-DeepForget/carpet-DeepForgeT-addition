@@ -1,4 +1,4 @@
-﻿# Gradle / Loom build outputs
+# Gradle / Loom build outputs
 .gradle/
 build/
 run/
@@ -17,6 +17,16 @@ out/
 .tools/
 .mcdev/
 *.log
+*.tmp
+.tmp-*/
+*.javap.txt
+
+# Local notes / hand-off documents (never published)
+CONTEXT.md
+NOTES.md
+TODO.md
+*.local.md
+local-docs/
 
 # OS
 Thumbs.db

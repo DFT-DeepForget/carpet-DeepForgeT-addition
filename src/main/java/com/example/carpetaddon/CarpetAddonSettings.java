@@ -40,4 +40,11 @@ public class CarpetAddonSettings {
     /** 定期兜底同步的发包放到后台线程（快照仍在主线程构建；即时同步仍在主线程） */
     @Rule(categories = {CATEGORY_DFT})
     public static boolean inventorySyncAsync = true;
+
+    /**
+     * QuickCraft 轻松放置实体：允许装了 QuickCraft 的客户端按投影右键放置实体。
+     * 客户端只提交候选 NBT，服务端重新校验距离、实体类型、材料与碰撞，成功生成时才扣材料。
+     */
+    @Rule(categories = {CATEGORY_DFT})
+    public static boolean quickCraftEasyPlaceEntities = false;
 }

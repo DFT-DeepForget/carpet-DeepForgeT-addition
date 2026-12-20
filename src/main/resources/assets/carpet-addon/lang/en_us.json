@@ -15,5 +15,10 @@
   "carpet.rule.inventorySyncAsync.name": "Async Inventory Sync Sending",
   "carpet.rule.inventorySyncAsync.desc": "Send periodic full-inventory packets from a background thread to reduce main-thread work.",
   "carpet.rule.inventorySyncAsync.extra.0": "Snapshots are still taken on the main thread; immediate syncs stay on the main thread (avoids packet reordering)",
-  "carpet.rule.inventorySyncAsync.extra.1": "When off, all syncs call the vanilla sync on the main thread"
+  "carpet.rule.inventorySyncAsync.extra.1": "When off, all syncs call the vanilla sync on the main thread",
+  "carpet.rule.quickCraftEasyPlaceEntities.name": "QuickCraft Easy Place Entities",
+  "carpet.rule.quickCraftEasyPlaceEntities.desc": "Lets QuickCraft clients right-click to place entities from a Litematica projection. The server re-validates reach, entity data and materials, and only consumes materials when the entity is actually spawned.",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.0": "The client needs QuickCraft (plus Litematica for projections); the server only needs this addon",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.1": "The client only intercepts entity right-clicks after receiving a capability packet with a matching protocol version and enabled=true",
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "Materials described by the client are ignored: requirements are recomputed from the entity NBT against the player's inventory"
 }

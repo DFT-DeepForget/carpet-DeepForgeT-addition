@@ -1,6 +1,7 @@
 package com.example.carpetaddon;
 
 import carpet.CarpetServer;
+import com.example.carpetaddon.quickcraft.QuickCraftEntityPlacement;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,8 @@ public class CarpetAddon implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // QuickCraft 轻松放置实体协议（payload 通道与接收器必须在启动阶段注册）
+        QuickCraftEntityPlacement.register();
         CarpetServer.manageExtension(new CarpetAddonExtension());
         LOGGER.info("carpet-addon enabled");
         // [mc:init]

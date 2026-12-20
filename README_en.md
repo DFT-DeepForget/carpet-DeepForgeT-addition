@@ -43,6 +43,22 @@ Resyncs the current menu immediately after container actions and periodically re
 - `inventorySyncAsync` (default on): periodic fallback sends are dispatched on a dedicated background thread; snapshots are still taken on the main thread and immediate syncs stay on the main thread (avoids packet reordering)
 - Carpet fake players have no client and are skipped (no wasted packets)
 
+### QuickCraft easy place entities
+Lets clients running [QuickCraft](https://modrinth.com/mod/quickcraft-yiyihehe) right-click to place entities from a Litematica projection (mobs, armor stands, minecarts, boats, item entities, ...). Ported from `quickCraftEasyPlaceEntities` in [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition).
+
+| Rule | Default | Description |
+|---|---|---|
+| `quickCraftEasyPlaceEntities` | `false` | Enable or disable |
+
+- Client needs QuickCraft (projections also need Litematica and MaLiLib); the server only needs this addon, and vanilla clients keep working
+- Channels: `quickcraft:entity_place_hello` / `entity_place_request` (client → server), `entity_place_capability` / `entity_place_result` (server → client), `PROTOCOL_VERSION = 2`
+- The client only submits candidate NBT; all authority stays on the server: reach (`entityInteractionRange`, capped at 64), dimension, loaded chunk, `mayInteract` permission, entity type existence, NBT size cap 256 KB, entity tree depth 8 / size 16, speed cap 4
+- Session token is regenerated on every hello and bound to the player UUID; nonces are single-use with the last 64 remembered; requests are at least 2 ticks apart
+- Root `UUID` / `Pos` / `Motion` / `Rotation` / `Dimension` / `Passengers` / `Leash` / `Owner` / `Attributes` / `ActiveEffects` / `Invulnerable` / `NoAI` / `Command` are stripped from the client NBT, as are `Fuse` for TNT minecarts and creepers, `Fuel` for furnace minecarts, and `Age` / `PickupDelay` for item entities
+- Materials are recomputed from the entity NBT against the player's inventory and merged by item; container vehicles are checked against their real capacity (hopper minecart 5, chest minecart / chest boat 27, llama `Strength × 3`, donkey / mule 15); snow golem, iron golem, copper golem and wither use construction materials; creative players with `creativeMaterialBypass` consume nothing
+- Collision, world border, attachment validity and failed entity addition never report success; if the inventory was already charged and adding the entity fails, the pre-charge snapshot is restored
+- Sessions are dropped when a player disconnects and cleared when the server stops
+
 ## Commands
 
 - `/carpet` — shows the addon name/version and categories (`DFT`)
@@ -52,6 +68,7 @@ Resyncs the current menu immediately after container actions and periodically re
 - `/carpet inventorySync true` / `false`
 - `/carpet inventorySyncInterval 100`
 - `/carpet inventorySyncAsync true` / `false`
+- `/carpet quickCraftEasyPlaceEntities true` / `false`
 
 ## Build
 
@@ -61,8 +78,11 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.4.1.jar`
+Output: `build/libs/carpet-addon-0.5.0.jar`
 
 ## License
 
 [GNU GPL v3.0](LICENSE) (GPL-3.0-only)
+
+The easy place entity protocol and implementation are ported from [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition) (MIT License, Copyright (c) 2026 halfkite)
+and [QuickCraft](https://github.com/qk-yiyihehe/quickcraft) (MIT License).

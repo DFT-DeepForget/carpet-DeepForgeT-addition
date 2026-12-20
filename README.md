@@ -43,6 +43,22 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - `inventorySyncAsync`（默认开）：定期兜底同步的发送交给单独后台线程；快照仍在主线程生成，即时同步仍在主线程处理（避免与原版更新包乱序）
 - Carpet 假人没有客户端，会被跳过，不发送无用数据包
 
+### QuickCraft 轻松放置实体
+允许装了 [QuickCraft](https://modrinth.com/mod/quickcraft-yiyihehe) 的客户端按 Litematica 投影右键放置实体（召唤生物、盔甲架、矿车、船、掉落物等）。移植自 [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition) 的 `quickCraftEasyPlaceEntities`。
+
+| 规则 | 默认值 | 说明 |
+|---|---|---|
+| `quickCraftEasyPlaceEntities` | `false` | 是否启用 |
+
+- 客户端需要 QuickCraft（投影功能还需要 Litematica 和 MaLiLib）；服务端只需本附属，客户端没装 QuickCraft 也能正常连服
+- 协议通道：`quickcraft:entity_place_hello` / `entity_place_request`（客户端 → 服务端）、`entity_place_capability` / `entity_place_result`（服务端 → 客户端），`PROTOCOL_VERSION = 2`
+- 客户端只提交候选 NBT，全部权威在服务端：距离（`entityInteractionRange`，上限 64）、维度、区块加载、`mayInteract` 权限、实体类型存在性、NBT 大小上限 256 KB、实体树深度 8 / 数量 16、速度上限 4
+- 会话 token 每次 hello 重新生成并绑定玩家 UUID；nonce 一次性，保留最近 64 个；两次请求之间至少间隔 2 刻
+- 根实体的 `UUID` / `Pos` / `Motion` / `Rotation` / `Dimension` / `Passengers` / `Leash` / `Owner` / `Attributes` / `ActiveEffects` / `Invulnerable` / `NoAI` / `Command` 等都从客户端 NBT 里剥掉；TNT 矿车与苦力怕的 `Fuse`，熔炉矿车的 `Fuel`，掉落物的 `Age` 与 `PickupDelay` 同样剥掉
+- 材料按实体 NBT 从玩家背包重新计算并合并等价物品，容器载具按实际容量校验（漏斗矿车 5、箱子矿车/箱船 27、羊驼 `Strength × 3`、驴/骡 15）；雪傀儡、铁傀儡、铜傀儡、凋灵按建造材料计算；创造模式且请求带 `creativeMaterialBypass` 时不扣材料
+- 碰撞 / 世界边界 / 附着合法性 / 加入世界失败都不确认成功；扣料后加入失败会恢复扣料前的背包快照
+- 会话在玩家断开连接时清理，服务端关闭时全部清空
+
 ## 命令
 
 - `/carpet` — 查看附属名字/版本与分类（`DFT`）
@@ -52,6 +68,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - `/carpet inventorySync true` / `false`
 - `/carpet inventorySyncInterval 100`
 - `/carpet inventorySyncAsync true` / `false`
+- `/carpet quickCraftEasyPlaceEntities true` / `false`
 
 ## 构建
 
@@ -61,8 +78,11 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.4.1.jar`
+产物：`build/libs/carpet-addon-0.5.0.jar`
 
 ## 许可证
 
 [GNU GPL v3.0](LICENSE)（GPL-3.0-only）
+
+轻松放置实体协议与实现移植自 [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition)（MIT License, Copyright (c) 2026 halfkite）
+与 [QuickCraft](https://github.com/qk-yiyihehe/quickcraft)（MIT License）。
