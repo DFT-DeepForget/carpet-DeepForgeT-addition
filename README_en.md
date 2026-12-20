@@ -38,6 +38,7 @@ Periodically resends the full player inventory to the client using vanilla sync 
 
 - Server-side only; works with vanilla clients (no client mod needed)
 - By default one full inventory packet every 5 seconds per player, with just a cheap check on other ticks
+- Carpet fake players have no client and are skipped (no wasted packets)
 
 ## Commands
 
@@ -56,7 +57,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.3.0.jar`
+Output: `build/libs/carpet-addon-0.3.1.jar`
 
 ## License
 

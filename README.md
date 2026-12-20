@@ -38,6 +38,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 
 - 仅服务端生效，原版客户端可用（客户端不需要安装本模组）
 - 默认每 5 秒发一次完整物品栏包，其余刻只做一次判断，开销很小
+- Carpet 假人没有客户端，会被跳过，不发送无用数据包
 
 ## 命令
 
@@ -56,7 +57,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.3.0.jar`
+产物：`build/libs/carpet-addon-0.3.1.jar`
 
 ## 许可证
 

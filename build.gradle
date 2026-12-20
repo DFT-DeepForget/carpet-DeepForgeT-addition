@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.example.carpetaddon"
-version = "0.3.0"
+version = "0.3.1"
 
 repositories {
     // Carpet 官方 maven（masa.dy.fi 不在 mc_network 镜像代理范围内，直连）
