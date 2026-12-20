@@ -29,7 +29,7 @@ Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..."
 - Summoner records are saved to `carpetaddon-summoners.json` in the world folder, so they survive server restarts.
 
 ### Inventory sync
-Periodically resends the full player inventory to the client using vanilla sync packets, fixing server/client inventory desync.
+Resyncs the current menu immediately after container actions and periodically resends the player inventory using vanilla sync packets, fixing server/client inventory desync.
 
 | Rule | Default | Description |
 |---|---|---|
@@ -37,7 +37,8 @@ Periodically resends the full player inventory to the client using vanilla sync 
 | `inventorySyncInterval` | `100` | Ticks between resyncs, options `20` / `40` / `100` / `200` |
 
 - Server-side only; works with vanilla clients (no client mod needed)
-- By default one full inventory packet every 5 seconds per player, with just a cheap check on other ticks
+- Immediate resync after clicking/closing containers, recipe placement, creative slot edits, etc. (merged to one per tick)
+- Periodic fallback resync of the inventory and any open container every 5 seconds by default
 - Carpet fake players have no client and are skipped (no wasted packets)
 
 ## Commands
@@ -57,7 +58,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.3.1.jar`
+Output: `build/libs/carpet-addon-0.4.0.jar`
 
 ## License
 

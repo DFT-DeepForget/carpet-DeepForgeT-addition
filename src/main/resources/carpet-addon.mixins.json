@@ -8,7 +8,8 @@
     "PlayerCommandMixin",
     "SettingsManagerVersionMixin",
     "CommandsCommandContextMixin",
-    "EntityPlayerMPFakeCreateMixin"
+    "EntityPlayerMPFakeCreateMixin",
+    "ContainerSyncMixin"
   ],
   "injectors": {
     "defaultRequire": 1
