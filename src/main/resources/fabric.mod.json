@@ -5,7 +5,7 @@
   "name": "Carpet Addon",
   "description": "A Carpet Mod addon template for Minecraft 1.21.11.",
   "authors": ["Carpet Addon"],
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "main": ["com.example.carpetaddon.CarpetAddon"]
