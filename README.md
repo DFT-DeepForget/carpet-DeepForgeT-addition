@@ -15,7 +15,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 
 ## 功能
 
-所有规则归入独立分类 **FFT**（`/carpetaddon list fft`）。
+所有规则归入独立分类 **DFT**（`/carpetaddon list dft`）。
 
 ### 假人加入/退出消息
 给 Carpet 假人的加入/退出消息加上“假的”和“由 xxx 召唤”信息。

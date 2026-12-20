@@ -15,7 +15,7 @@ A Carpet Mod addon for Minecraft 1.21.11 (Fabric). Mod id: `carpet-addon`, short
 
 ## Features
 
-All rules belong to the dedicated **FFT** category (`/carpetaddon list fft`).
+All rules belong to the dedicated **DFT** category (`/carpetaddon list dft`).
 
 ### Fake player join/leave messages
 Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..." info.

@@ -1,5 +1,5 @@
 {
-  "carpetaddon.category.fft": "FFT",
+  "carpetaddon.category.dft": "DFT",
   "carpetaddon.category.example": "Example",
   "carpetaddon.category.feature": "Feature",
   "carpetaddon.rule.enableExampleFeature.name": "Enable Example Feature",
