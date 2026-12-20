@@ -32,7 +32,7 @@ jobs:
       - name: Collect release files
         run: |
           mkdir -p release
-          cp build/libs/carpet-addon-*.jar release/
+          cp build/libs/DFT-*.jar release/
           rm -f release/*-sources.jar
           ls -l release
 

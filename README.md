@@ -78,7 +78,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.5.0.jar`
+产物：`build/libs/DFT-0.5.1.jar`（modid 仍是 `carpet-addon`）
 
 ## 许可证
 

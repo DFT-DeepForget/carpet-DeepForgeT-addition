@@ -78,7 +78,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.5.0.jar`
+Output: `build/libs/DFT-0.5.1.jar` (the mod id stays `carpet-addon`)
 
 ## License
 

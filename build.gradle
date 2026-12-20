@@ -4,7 +4,12 @@ plugins {
 }
 
 group = "com.example.carpetaddon"
-version = "0.5.0"
+version = "0.5.1"
+
+// 产物文件名用附属简称 DFT（modid 仍是 fabric.mod.json 里的小写 carpet-addon）
+base {
+    archivesName = "DFT"
+}
 
 repositories {
     // Carpet 官方 maven（masa.dy.fi 不在 mc_network 镜像代理范围内，直连）
