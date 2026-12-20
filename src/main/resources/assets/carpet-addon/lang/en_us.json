@@ -5,5 +5,11 @@
   "carpet.rule.fakePlayerJoinLeaveMessageMode.name": "Fake Player Message Mode",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.desc": "How the fake-player annotation is displayed.",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.0": "tooltip: hover over the fake player's name in chat",
-  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline: append \"（假的，由 xxx 召唤）\" after the message"
+  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline: append \"（假的，由 xxx 召唤）\" after the message",
+  "carpet.rule.inventorySync.name": "Inventory Sync",
+  "carpet.rule.inventorySync.desc": "Periodically resend the player's inventory to the client to fix server/client inventory desync.",
+  "carpet.rule.inventorySync.extra.0": "Server-side only; works with vanilla clients (no client mod needed).",
+  "carpet.rule.inventorySyncInterval.name": "Inventory Sync Interval",
+  "carpet.rule.inventorySyncInterval.desc": "Ticks between inventory resyncs. Lower values fix desync faster but send more packets.",
+  "carpet.rule.inventorySyncInterval.extra.0": "Default: 100 ticks (5 seconds)"
 }

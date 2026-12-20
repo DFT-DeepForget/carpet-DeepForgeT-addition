@@ -45,11 +45,18 @@ public class CarpetAddonExtension implements CarpetExtension {
     @Override
     public void onServerLoaded(MinecraftServer server) {
         FakePlayerMessages.attachServer(server);
+        InventorySync.reset();
+    }
+
+    @Override
+    public void onTick(MinecraftServer server) {
+        InventorySync.tick(server);
     }
 
     @Override
     public void onServerClosed(MinecraftServer server) {
         FakePlayerMessages.clear();
+        InventorySync.reset();
     }
 
     @Override

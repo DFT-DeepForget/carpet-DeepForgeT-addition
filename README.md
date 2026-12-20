@@ -28,12 +28,25 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - 召唤者来自执行命令的来源（玩家 / 控制台 / 命令方块）；控制台显示“服务器”，查不到显示“未知”。
 - 召唤者记录保存在世界目录的 `carpetaddon-summoners.json`，服务器重启后仍能识别。
 
+### 物品栏同步
+定期用原版同步包把玩家物品栏的完整内容重新发给客户端，修复服务端与客户端物品栏数据不一致。
+
+| 规则 | 默认值 | 说明 |
+|---|---|---|
+| `inventorySync` | `true` | 是否启用 |
+| `inventorySyncInterval` | `100` | 同步间隔（游戏刻），可选 `20` / `40` / `100` / `200` |
+
+- 仅服务端生效，原版客户端可用（客户端不需要安装本模组）
+- 默认每 5 秒发一次完整物品栏包，其余刻只做一次判断，开销很小
+
 ## 命令
 
 - `/carpet` — 查看附属名字/版本与分类（`DFT`）
 - `/carpet list dft` — 查看 DFT 分类的规则
 - `/carpet fakePlayerJoinLeaveMessage true` / `false`
 - `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
+- `/carpet inventorySync true` / `false`
+- `/carpet inventorySyncInterval 100`
 
 ## 构建
 
@@ -43,7 +56,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.2.1.jar`
+产物：`build/libs/carpet-addon-0.3.0.jar`
 
 ## 许可证
 

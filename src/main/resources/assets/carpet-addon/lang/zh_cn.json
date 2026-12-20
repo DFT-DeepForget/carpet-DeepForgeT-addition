@@ -5,5 +5,11 @@
   "carpet.rule.fakePlayerJoinLeaveMessageMode.name": "假人消息显示方式",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.desc": "“假的 / 由 xxx 召唤”标记的显示方式。",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.0": "tooltip：鼠标悬停在假人名字上显示",
-  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline：在消息后追加“（假的，由 xxx 召唤）”"
+  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline：在消息后追加“（假的，由 xxx 召唤）”",
+  "carpet.rule.inventorySync.name": "物品栏同步",
+  "carpet.rule.inventorySync.desc": "定期把玩家物品栏重新同步到客户端，修复服务端与客户端物品栏数据不一致。",
+  "carpet.rule.inventorySync.extra.0": "仅服务端生效，原版客户端可用（客户端不需要安装本模组）。",
+  "carpet.rule.inventorySyncInterval.name": "物品栏同步间隔",
+  "carpet.rule.inventorySyncInterval.desc": "两次物品栏同步之间相隔的游戏刻数。越小修复越快，但发包越多。",
+  "carpet.rule.inventorySyncInterval.extra.0": "默认：100 刻（5 秒）"
 }

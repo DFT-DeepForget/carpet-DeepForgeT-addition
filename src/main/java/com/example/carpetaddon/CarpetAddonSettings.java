@@ -28,4 +28,12 @@ public class CarpetAddonSettings {
     /** 上述标记的显示方式：tooltip（悬停）或 inline（直接拼接在消息后） */
     @Rule(categories = {CATEGORY_DFT})
     public static FakePlayerMessageMode fakePlayerJoinLeaveMessageMode = FakePlayerMessageMode.TOOLTIP;
+
+    /** 定期把玩家物品栏重新同步到客户端，修复服务端/客户端物品栏数据不一致（仅服务端生效） */
+    @Rule(categories = {CATEGORY_DFT})
+    public static boolean inventorySync = true;
+
+    /** 物品栏同步间隔（游戏刻），默认 100 刻（5 秒） */
+    @Rule(categories = {CATEGORY_DFT}, options = {"20", "40", "100", "200"})
+    public static int inventorySyncInterval = 100;
 }

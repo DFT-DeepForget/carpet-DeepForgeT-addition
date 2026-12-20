@@ -28,12 +28,25 @@ Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..."
 - The summoner is taken from the command source that spawned the fake player (player / console / command block); console shows "Server", unknown shows "Unknown".
 - Summoner records are saved to `carpetaddon-summoners.json` in the world folder, so they survive server restarts.
 
+### Inventory sync
+Periodically resends the full player inventory to the client using vanilla sync packets, fixing server/client inventory desync.
+
+| Rule | Default | Description |
+|---|---|---|
+| `inventorySync` | `true` | Enable or disable |
+| `inventorySyncInterval` | `100` | Ticks between resyncs, options `20` / `40` / `100` / `200` |
+
+- Server-side only; works with vanilla clients (no client mod needed)
+- By default one full inventory packet every 5 seconds per player, with just a cheap check on other ticks
+
 ## Commands
 
 - `/carpet` — shows the addon name/version and categories (`DFT`)
 - `/carpet list dft` — list rules in the DFT category
 - `/carpet fakePlayerJoinLeaveMessage true` / `false`
 - `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
+- `/carpet inventorySync true` / `false`
+- `/carpet inventorySyncInterval 100`
 
 ## Build
 
@@ -43,7 +56,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.2.1.jar`
+Output: `build/libs/carpet-addon-0.3.0.jar`
 
 ## License
 
