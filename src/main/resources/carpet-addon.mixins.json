@@ -2,7 +2,12 @@
   "required": true,
   "package": "com.example.carpetaddon.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ItemStackMixin"],
+  "mixins": [
+    "ItemStackMixin",
+    "PlayerListFakeMessageMixin",
+    "ServerGamePacketListenerLeaveMixin",
+    "PlayerCommandMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

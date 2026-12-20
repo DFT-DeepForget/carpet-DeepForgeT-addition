@@ -3,6 +3,7 @@ package com.example.carpetaddon;
 import carpet.CarpetExtension;
 import carpet.api.settings.SettingsManager;
 import com.example.carpetaddon.command.CarpetAddonCommand;
+import com.example.carpetaddon.fakeplayer.FakePlayerMessages;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -10,6 +11,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.MinecraftServer;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -43,7 +45,13 @@ public class CarpetAddonExtension implements CarpetExtension {
     @Override
     public void onGameStarted() {
         // 由 Carpet 在游戏启动、世界加载前调用（Carpet 的 server/client 入口晚于我们的 main 入口）
+        FakePlayerMessages.clear();
         MANAGER.parseSettingsClass(CarpetAddonSettings.class);
+    }
+
+    @Override
+    public void onServerClosed(MinecraftServer server) {
+        FakePlayerMessages.clear();
     }
 
     @Override

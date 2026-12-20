@@ -1,4 +1,4 @@
-﻿# carpet-DeepForgeT-addition
+# carpet-DeepForgeT-addition
 
 carpet-DeepForgeT-addition — a Carpet Mod addon template for Fabric on Minecraft 1.21.11. Mod id: `carpet-addon`.
 
@@ -40,12 +40,34 @@ Settings are managed by Carpet under the manager id `carpetaddon`:
 - `/carpetaddon setDefault <rule> <value>` / `/carpetaddon removeDefault <rule>` — edit `config/carpet/default_carpetaddon.conf`
 - Per-world overrides live in `<world>/carpetaddon.conf`
 
-Example rules (`CarpetAddonSettings`):
+Rules (`CarpetAddonSettings`):
 
 | Rule | Type | Default | Options |
 |---|---|---|---|
 | `enableExampleFeature` | boolean | `true` | `true` / `false` |
 | `exampleFeatureLimit` | int | `4` | `1`, `2`, `4`, `8` (strict) |
+| `fakePlayerJoinLeaveMessage` | boolean | `true` | `true` / `false` |
+| `fakePlayerJoinLeaveMessageMode` | enum | `tooltip` | `tooltip` (hover), `inline` (append to message) |
+
+## Fake player join/leave messages
+
+`fakePlayerJoinLeaveMessage` (default on) decorates the vanilla join/leave broadcasts
+(`bot_sbj1加入了游戏` / `bot_sbj退出了游戏`) of Carpet fake players
+(`carpet.patches.EntityPlayerMPFake`):
+
+- `tooltip` mode (default): message text is unchanged; hovering the player name shows two lines —
+  `假的` and `由 <summoner> 召唤` (English: `Fake` / `Summoned by <summoner>`).
+- `inline` mode: appends `（假的，由 <summoner> 召唤）` to the message.
+
+The summoner is captured from the `/player <name> spawn` command source (`CommandSourceStack`).
+Player sources show their name, console/command-block sources show `服务器` (`Server`), and unknown
+sources (shadow players, fake players created by other mods, players restored by other means) show `未知` (`Unknown`).
+The mapping lives in memory only and is cleared when the game starts or the server closes.
+
+Implementation: `FakePlayerMessages` + three mixins — `PlayerListFakeMessageMixin`
+(`PlayerList.placeNewPlayer` broadcast redirect), `ServerGamePacketListenerLeaveMixin`
+(`ServerGamePacketListenerImpl.removePlayerFromWorld` broadcast redirect) and `PlayerCommandMixin`
+(`carpet.commands.PlayerCommand.spawn` summoner capture).
 
 ## Layout
 
@@ -54,6 +76,10 @@ Example rules (`CarpetAddonSettings`):
 - `src/main/java/com/example/carpetaddon/CarpetAddonSettings.java` — `@Rule` settings class (two example rules)
 - `src/main/java/com/example/carpetaddon/command/CarpetAddonCommand.java` — `/carpetaddon hello` subcommand
 - `src/main/java/com/example/carpetaddon/mixin/ItemStackMixin.java` — no-op example mixin on `ItemStack#getCount`
+- `src/main/java/com/example/carpetaddon/fakeplayer/FakePlayerMessages.java` — fake-player message decoration + summoner tracking
+- `src/main/java/com/example/carpetaddon/mixin/PlayerListFakeMessageMixin.java` — decorates fake-player join broadcasts
+- `src/main/java/com/example/carpetaddon/mixin/ServerGamePacketListenerLeaveMixin.java` — decorates fake-player leave broadcasts
+- `src/main/java/com/example/carpetaddon/mixin/PlayerCommandMixin.java` — records the summoner of `/player <name> spawn`
 - `src/main/resources/carpet-addon.mixins.json` — mixin config (`package: com.example.carpetaddon.mixin`, `compatibilityLevel: JAVA_21`, no refmap with loom 1.17.19)
 - `src/main/resources/assets/carpet-addon/lang/{en_us,zh_cn}.json` — translations (key prefix = manager id `carpetaddon`, resource namespace = modid `carpet-addon`)
 - `src/main/resources/fabric.mod.json` — mod metadata (`id`, `entrypoints`, `depends`)
