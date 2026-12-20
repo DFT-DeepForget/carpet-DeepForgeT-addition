@@ -11,5 +11,9 @@
   "carpet.rule.inventorySync.extra.0": "仅服务端生效，原版客户端可用（客户端不需要安装本模组）。",
   "carpet.rule.inventorySyncInterval.name": "物品栏同步间隔",
   "carpet.rule.inventorySyncInterval.desc": "两次物品栏同步之间相隔的游戏刻数。越小修复越快，但发包越多。",
-  "carpet.rule.inventorySyncInterval.extra.0": "默认：100 刻（5 秒）"
+  "carpet.rule.inventorySyncInterval.extra.0": "默认：100 刻（5 秒）",
+  "carpet.rule.inventorySyncAsync.name": "物品栏同步后台发包",
+  "carpet.rule.inventorySyncAsync.desc": "把定期兜底同步的物品栏全量包交给后台线程发送，减少主线程占用。",
+  "carpet.rule.inventorySyncAsync.extra.0": "快照仍在主线程生成，即时同步仍在主线程处理（避免与原版更新包乱序）",
+  "carpet.rule.inventorySyncAsync.extra.1": "关闭后所有同步都在主线程调用原版同步"
 }

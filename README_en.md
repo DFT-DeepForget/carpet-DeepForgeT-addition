@@ -35,10 +35,12 @@ Resyncs the current menu immediately after container actions and periodically re
 |---|---|---|
 | `inventorySync` | `true` | Enable or disable |
 | `inventorySyncInterval` | `100` | Ticks between resyncs, options `20` / `40` / `100` / `200` |
+| `inventorySyncAsync` | `true` | Send periodic fallback sync packets from a background thread |
 
 - Server-side only; works with vanilla clients (no client mod needed)
 - Immediate resync after clicking/closing containers, recipe placement, creative slot edits, etc. (merged to one per tick)
 - Periodic fallback resync of the inventory and any open container every 5 seconds by default
+- `inventorySyncAsync` (default on): periodic fallback sends are dispatched on a dedicated background thread; snapshots are still taken on the main thread and immediate syncs stay on the main thread (avoids packet reordering)
 - Carpet fake players have no client and are skipped (no wasted packets)
 
 ## Commands
@@ -49,6 +51,7 @@ Resyncs the current menu immediately after container actions and periodically re
 - `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
 - `/carpet inventorySync true` / `false`
 - `/carpet inventorySyncInterval 100`
+- `/carpet inventorySyncAsync true` / `false`
 
 ## Build
 
@@ -58,7 +61,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.4.0.jar`
+Output: `build/libs/carpet-addon-0.4.1.jar`
 
 ## License
 

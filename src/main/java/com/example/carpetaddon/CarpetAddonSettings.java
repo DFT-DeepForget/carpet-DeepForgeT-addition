@@ -36,4 +36,8 @@ public class CarpetAddonSettings {
     /** 物品栏同步间隔（游戏刻），默认 100 刻（5 秒） */
     @Rule(categories = {CATEGORY_DFT}, options = {"20", "40", "100", "200"})
     public static int inventorySyncInterval = 100;
+
+    /** 定期兜底同步的发包放到后台线程（快照仍在主线程构建；即时同步仍在主线程） */
+    @Rule(categories = {CATEGORY_DFT})
+    public static boolean inventorySyncAsync = true;
 }

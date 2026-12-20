@@ -35,10 +35,12 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 |---|---|---|
 | `inventorySync` | `true` | 是否启用 |
 | `inventorySyncInterval` | `100` | 同步间隔（游戏刻），可选 `20` / `40` / `100` / `200` |
+| `inventorySyncAsync` | `true` | 定期兜底同步的发包放到后台线程（快照仍在主线程） |
 
 - 仅服务端生效，原版客户端可用（客户端不需要安装本模组）
 - 玩家点击/关闭容器、合成、创造模式取物等操作后立即同步（同一刻合并为一次），不用等周期
 - 默认每 5 秒兜底同步一次物品栏（及打开中的容器），其余刻只做一次判断，开销很小
+- `inventorySyncAsync`（默认开）：定期兜底同步的发送交给单独后台线程；快照仍在主线程生成，即时同步仍在主线程处理（避免与原版更新包乱序）
 - Carpet 假人没有客户端，会被跳过，不发送无用数据包
 
 ## 命令
@@ -49,6 +51,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
 - `/carpet inventorySync true` / `false`
 - `/carpet inventorySyncInterval 100`
+- `/carpet inventorySyncAsync true` / `false`
 
 ## 构建
 
@@ -58,7 +61,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.4.0.jar`
+产物：`build/libs/carpet-addon-0.4.1.jar`
 
 ## 许可证
 

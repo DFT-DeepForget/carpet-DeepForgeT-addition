@@ -11,5 +11,9 @@
   "carpet.rule.inventorySync.extra.0": "Server-side only; works with vanilla clients (no client mod needed).",
   "carpet.rule.inventorySyncInterval.name": "Inventory Sync Interval",
   "carpet.rule.inventorySyncInterval.desc": "Ticks between inventory resyncs. Lower values fix desync faster but send more packets.",
-  "carpet.rule.inventorySyncInterval.extra.0": "Default: 100 ticks (5 seconds)"
+  "carpet.rule.inventorySyncInterval.extra.0": "Default: 100 ticks (5 seconds)",
+  "carpet.rule.inventorySyncAsync.name": "Async Inventory Sync Sending",
+  "carpet.rule.inventorySyncAsync.desc": "Send periodic full-inventory packets from a background thread to reduce main-thread work.",
+  "carpet.rule.inventorySyncAsync.extra.0": "Snapshots are still taken on the main thread; immediate syncs stay on the main thread (avoids packet reordering)",
+  "carpet.rule.inventorySyncAsync.extra.1": "When off, all syncs call the vanilla sync on the main thread"
 }
