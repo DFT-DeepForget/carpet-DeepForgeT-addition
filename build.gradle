@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.example.carpetaddon"
-version = "0.1.0"
+version = "0.2.0"
 
 repositories {
     // Carpet 官方 maven（masa.dy.fi 不在 mc_network 镜像代理范围内，直连）
@@ -32,6 +32,7 @@ tasks.withType(JavaCompile).configureEach {
 
 processResources {
     // 把 Gradle version 展开进 fabric.mod.json 的 ${version}。
+    inputs.property "version", version
     filesMatching('fabric.mod.json') {
         expand "version": version
     }

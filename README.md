@@ -15,7 +15,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 
 ## 功能
 
-所有规则归入独立分类 **DFT**（`/carpetaddon list dft`）。
+规则已并入 Carpet 主设置管理器：`/carpet` 下能看到附属名字与版本，规则归入独立分类 **DFT**（`/carpet list dft`）。
 
 ### 假人加入/退出消息
 给 Carpet 假人的加入/退出消息加上“假的”和“由 xxx 召唤”信息。
@@ -26,12 +26,13 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 | `fakePlayerJoinLeaveMessageMode` | `tooltip` | `tooltip`：悬停名字显示；`inline`：直接拼接在消息后 |
 
 - 召唤者来自 `/player <name> spawn` 的命令来源；控制台显示“服务器”，查不到显示“未知”。
-- 示例规则：`enableExampleFeature`（`true`）、`exampleFeatureLimit`（`4`，可选 `1/2/4/8`）。
 
 ## 命令
 
-- `/carpetaddon` — 查看和修改规则
-- `/carpetaddon hello` — 示例命令
+- `/carpet` — 查看附属名字/版本与分类（`DFT`）
+- `/carpet list dft` — 查看 DFT 分类的规则
+- `/carpet fakePlayerJoinLeaveMessage true` / `false`
+- `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
 
 ## 构建
 
@@ -41,7 +42,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.1.0.jar`
+产物：`build/libs/carpet-addon-0.2.0.jar`
 
 ## 许可证
 

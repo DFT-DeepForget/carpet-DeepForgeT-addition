@@ -15,7 +15,7 @@ A Carpet Mod addon for Minecraft 1.21.11 (Fabric). Mod id: `carpet-addon`, short
 
 ## Features
 
-All rules belong to the dedicated **DFT** category (`/carpetaddon list dft`).
+Rules are registered into Carpet's main settings manager: `/carpet` shows the addon name and version, and the rules belong to the dedicated **DFT** category (`/carpet list dft`).
 
 ### Fake player join/leave messages
 Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..." info.
@@ -26,12 +26,13 @@ Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..."
 | `fakePlayerJoinLeaveMessageMode` | `tooltip` | `tooltip`: show on hover over the name; `inline`: append to the message |
 
 - The summoner is taken from the `/player <name> spawn` command source; console shows "Server", unknown shows "Unknown".
-- Example rules: `enableExampleFeature` (`true`), `exampleFeatureLimit` (`4`, options `1/2/4/8`).
 
 ## Commands
 
-- `/carpetaddon` — list and edit rules
-- `/carpetaddon hello` — example command
+- `/carpet` — shows the addon name/version and categories (`DFT`)
+- `/carpet list dft` — list rules in the DFT category
+- `/carpet fakePlayerJoinLeaveMessage true` / `false`
+- `/carpet fakePlayerJoinLeaveMessageMode tooltip` / `inline`
 
 ## Build
 
@@ -41,7 +42,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.1.0.jar`
+Output: `build/libs/carpet-addon-0.2.0.jar`
 
 ## License
 
