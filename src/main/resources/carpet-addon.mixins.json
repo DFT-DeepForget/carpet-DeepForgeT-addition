@@ -6,7 +6,9 @@
     "PlayerListFakeMessageMixin",
     "ServerGamePacketListenerLeaveMixin",
     "PlayerCommandMixin",
-    "SettingsManagerVersionMixin"
+    "SettingsManagerVersionMixin",
+    "CommandsCommandContextMixin",
+    "EntityPlayerMPFakeCreateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

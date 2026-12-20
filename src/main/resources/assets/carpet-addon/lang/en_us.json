@@ -5,10 +5,5 @@
   "carpet.rule.fakePlayerJoinLeaveMessageMode.name": "Fake Player Message Mode",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.desc": "How the fake-player annotation is displayed.",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.0": "tooltip: hover over the fake player's name in chat",
-  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline: append \"(Fake, summoned by ...)\" after the message",
-  "carpetaddon.fake_player.fake": "Fake",
-  "carpetaddon.fake_player.summoned_by": "Summoned by %s",
-  "carpetaddon.fake_player.unknown_summoner": "Unknown",
-  "carpetaddon.fake_player.server": "Server",
-  "carpetaddon.fake_player.inline_suffix": " (Fake, summoned by %s)"
+  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline: append \"（假的，由 xxx 召唤）\" after the message"
 }

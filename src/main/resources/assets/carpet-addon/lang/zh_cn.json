@@ -5,10 +5,5 @@
   "carpet.rule.fakePlayerJoinLeaveMessageMode.name": "假人消息显示方式",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.desc": "“假的 / 由 xxx 召唤”标记的显示方式。",
   "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.0": "tooltip：鼠标悬停在假人名字上显示",
-  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline：在消息后追加“（假的，由 xxx 召唤）”",
-  "carpetaddon.fake_player.fake": "假的",
-  "carpetaddon.fake_player.summoned_by": "由 %s 召唤",
-  "carpetaddon.fake_player.unknown_summoner": "未知",
-  "carpetaddon.fake_player.server": "服务器",
-  "carpetaddon.fake_player.inline_suffix": "（假的，由 %s 召唤）"
+  "carpet.rule.fakePlayerJoinLeaveMessageMode.extra.1": "inline：在消息后追加“（假的，由 xxx 召唤）”"
 }

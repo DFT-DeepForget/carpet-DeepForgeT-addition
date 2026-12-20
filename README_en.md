@@ -25,7 +25,8 @@ Marks Carpet fake players' join/leave messages with "Fake" and "Summoned by ..."
 | `fakePlayerJoinLeaveMessage` | `true` | Enable or disable |
 | `fakePlayerJoinLeaveMessageMode` | `tooltip` | `tooltip`: show on hover over the name; `inline`: append to the message |
 
-- The summoner is taken from the `/player <name> spawn` command source; console shows "Server", unknown shows "Unknown".
+- The summoner is taken from the command source that spawned the fake player (player / console / command block); console shows "Server", unknown shows "Unknown".
+- Summoner records are saved to `carpetaddon-summoners.json` in the world folder, so they survive server restarts.
 
 ## Commands
 
@@ -42,7 +43,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/carpet-addon-0.2.0.jar`
+Output: `build/libs/carpet-addon-0.2.1.jar`
 
 ## License
 

@@ -43,6 +43,11 @@ public class CarpetAddonExtension implements CarpetExtension {
     }
 
     @Override
+    public void onServerLoaded(MinecraftServer server) {
+        FakePlayerMessages.attachServer(server);
+    }
+
+    @Override
     public void onServerClosed(MinecraftServer server) {
         FakePlayerMessages.clear();
     }

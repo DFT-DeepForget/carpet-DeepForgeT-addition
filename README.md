@@ -25,7 +25,8 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 | `fakePlayerJoinLeaveMessage` | `true` | 是否启用 |
 | `fakePlayerJoinLeaveMessageMode` | `tooltip` | `tooltip`：悬停名字显示；`inline`：直接拼接在消息后 |
 
-- 召唤者来自 `/player <name> spawn` 的命令来源；控制台显示“服务器”，查不到显示“未知”。
+- 召唤者来自执行命令的来源（玩家 / 控制台 / 命令方块）；控制台显示“服务器”，查不到显示“未知”。
+- 召唤者记录保存在世界目录的 `carpetaddon-summoners.json`，服务器重启后仍能识别。
 
 ## 命令
 
@@ -42,7 +43,7 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/carpet-addon-0.2.0.jar`
+产物：`build/libs/carpet-addon-0.2.1.jar`
 
 ## 许可证
 
