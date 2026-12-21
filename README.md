@@ -3,6 +3,7 @@
 **中文** | [English](README_en.md)
 
 Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：`carpet-addon`，简称 DFT。
+这个mod不止可以用于DFT server你也可以使用如果你有想要的功能可以提issue有问题也可以反馈给我或者你的你有需要的版本也可以告诉我
 
 ## 前置
 
