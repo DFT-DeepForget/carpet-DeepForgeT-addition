@@ -47,4 +47,18 @@ public class CarpetAddonSettings {
      */
     @Rule(categories = {CATEGORY_DFT})
     public static boolean quickCraftEasyPlaceEntities = false;
+
+    /**
+     * QuickCraft 自动合成：允许客户端请求服务端按原版工作台配方合成缺少的材料（船 / 矿车等）。
+     * 只有开启本规则的服务端才会回应能力包，客户端没有服务端配合时不生效。
+     */
+    @Rule(categories = {CATEGORY_DFT})
+    public static boolean quickCraftAutoCraft = false;
+
+    /**
+     * 自动合成白名单：逗号分隔列表，元素可以是 {@code *}（任意可合成物品）、完整物品 ID
+     * （如 {@code minecraft:oak_boat}），或关键字（匹配物品路径后缀/片段，如 {@code boat}、{@code raft}、{@code minecart}）。
+     */
+    @Rule(categories = {CATEGORY_DFT}, options = {"[boat, raft, minecart]", "*"}, strict = false)
+    public static String quickCraftAutoCraftWhitelist = "[boat, raft, minecart]";
 }

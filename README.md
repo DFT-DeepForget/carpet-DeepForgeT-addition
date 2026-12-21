@@ -60,6 +60,21 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - 碰撞 / 世界边界 / 附着合法性 / 加入世界失败都不确认成功；扣料后加入失败会恢复扣料前的背包快照
 - 会话在玩家断开连接时清理，服务端关闭时全部清空
 
+### QuickCraft 自动合成
+允许客户端请求服务端按原版工作台配方合成缺少的材料（船 / 箱船 / 竹筏 / 矿车等），配合轻松放置实体和投影打印机使用。**这个功能必须由装了本附属并开启规则的服务端提供**：客户端只有在收到 `enabled=true` 的能力包后才会发起请求。
+
+| 规则 | 默认值 | 说明 |
+|---|---|---|
+| `quickCraftAutoCraft` | `false` | 是否启用自动合成端点 |
+| `quickCraftAutoCraftWhitelist` | `[boat, raft, minecart]` | 白名单：元素可为 `*`（全部）、完整物品 ID（`minecraft:oak_boat`）或匹配物品路径整名/`_后缀` 的关键字（不做子串匹配） |
+
+- 协议通道：`carpet-addon:craft_hello` / `craft_request`（客户端 → 服务端）、`craft_capability` / `craft_result` / `craft_missing`（服务端 → 客户端），`PROTOCOL_VERSION = 2`
+- 客户端只说"要合成什么物品、做几次"（`count` 为合成次数，单次上限 64），服务端用 `RecipeManager` 重新找配方、校验并扣背包材料
+- 只接受原版形状/无序工作台配方（`ShapedRecipe` / `ShapelessRecipe`）；带容器返还物的配方（奶桶等）直接拒绝，避免吞物品
+- 材料不够时返回 `NO_MATERIAL`，没有配方返回 `NO_RECIPE`，白名单外返回 `NOT_ALLOWED`；同一 nonce 只能请求一次（服务端只记最近 64 个，超出窗口的旧 nonce 视为新请求），两次请求至少间隔 2 刻
+- `NO_MATERIAL` 时会先发 `craft_missing`（nonce + 缺失原料的候选物品 ID 列表），客户端可据此（装了快速潜影盒且开关打开时）从潜影盒把原料取进背包后重试合成
+- 会话 token 与轻松放置实体同款：每次 hello 重新生成、绑定玩家 UUID，断线/关服清理
+
 ## 命令
 
 - `/carpet` — 查看附属名字/版本与分类（`DFT`）
@@ -70,6 +85,8 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 - `/carpet inventorySyncInterval 100`
 - `/carpet inventorySyncAsync true` / `false`
 - `/carpet quickCraftEasyPlaceEntities true` / `false`
+- `/carpet quickCraftAutoCraft true` / `false`
+- `/carpet quickCraftAutoCraftWhitelist [boat, raft, minecart]` / `*`
 
 ## 构建
 
@@ -79,11 +96,11 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/DFT-0.5.1.jar`（modid 仍是 `carpet-addon`）
+产物：`build/libs/DFT-0.6.0.jar`（modid 仍是 `carpet-addon`）
 
 ## 许可证
 
-[GNU GPL v3.0](LICENSE)（GPL-3.0-only）
+[MIT License](LICENSE)
 
 轻松放置实体协议与实现移植自 [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition)（MIT License, Copyright (c) 2026 halfkite）
 与 [QuickCraft](https://github.com/qk-yiyihehe/quickcraft)（MIT License）。

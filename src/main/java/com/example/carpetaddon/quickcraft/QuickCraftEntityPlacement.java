@@ -41,8 +41,9 @@ public final class QuickCraftEntityPlacement {
                         QuickCraftEntityPlacementServer.handleRequest(context.player(), payload)));
 
         // 会话 token / nonce 记录跟随玩家连接，断开即清理
+        // DISCONNECT 在网络线程回调，会话表在主线程读写：切回主线程再清
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                QuickCraftEntityPlacementServer.clear(handler.player));
+                server.execute(() -> QuickCraftEntityPlacementServer.clear(handler.player)));
     }
 
     private static <B extends FriendlyByteBuf, T extends CustomPacketPayload> void registerType(

@@ -5,7 +5,7 @@
   "name": "DeepForgeT's Carpet Addition (DFT)",
   "description": "DeepForgeT's Carpet Addition (DFT) — a Carpet Mod addon for Minecraft 1.21.11.",
   "authors": ["Carpet Addon"],
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": ["com.example.carpetaddon.CarpetAddon"]

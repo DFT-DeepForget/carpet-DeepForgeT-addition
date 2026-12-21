@@ -3,6 +3,7 @@ package com.example.carpetaddon;
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
 import com.example.carpetaddon.fakeplayer.FakePlayerMessages;
+import com.example.carpetaddon.quickcraft.QuickCraftAutoCraftServer;
 import com.example.carpetaddon.quickcraft.QuickCraftEntityPlacementServer;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +60,7 @@ public class CarpetAddonExtension implements CarpetExtension {
         FakePlayerMessages.clear();
         InventorySync.reset();
         QuickCraftEntityPlacementServer.clearAll();
+        QuickCraftAutoCraftServer.clearAll();
     }
 
     @Override

@@ -59,6 +59,21 @@ Lets clients running [QuickCraft](https://modrinth.com/mod/quickcraft-yiyihehe) 
 - Collision, world border, attachment validity and failed entity addition never report success; if the inventory was already charged and adding the entity fails, the pre-charge snapshot is restored
 - Sessions are dropped when a player disconnects and cleared when the server stops
 
+### QuickCraft auto craft
+Lets clients ask the server to craft missing materials (boats, chest boats, bamboo rafts, minecarts, ...) using vanilla crafting-table recipes, for use together with easy place entities and the printer. **This feature requires a server running this addon with the rule enabled**: the client only sends requests after receiving a capability packet with `enabled=true`.
+
+| Rule | Default | Description |
+|---|---|---|
+| `quickCraftAutoCraft` | `false` | Enable the auto craft endpoint |
+| `quickCraftAutoCraftWhitelist` | `[boat, raft, minecart]` | Whitelist: entries may be `*` (everything), a full item id (`minecraft:oak_boat`) or a keyword matched against the whole item path or its `_suffix` (no substring match) |
+
+- Channels: `carpet-addon:craft_hello` / `craft_request` (client → server), `craft_capability` / `craft_result` / `craft_missing` (server → client), `PROTOCOL_VERSION = 2`
+- The client only states the item and how many crafts (`count`, capped at 64 per request); the server re-resolves the recipe through the `RecipeManager`, validates and consumes the ingredients from the inventory
+- Only vanilla shaped/shapeless crafting-table recipes (`ShapedRecipe` / `ShapelessRecipe`) are accepted; recipes with crafting remainders (milk buckets, ...) are rejected to avoid item loss
+- Insufficient ingredients return `NO_MATERIAL`, no recipe returns `NO_RECIPE`, items outside the whitelist return `NOT_ALLOWED`; a nonce can only be used once within the replay window (the last 64 nonces are remembered; older ones are treated as fresh) and requests are at least 2 ticks apart
+- On `NO_MATERIAL` the server first sends `craft_missing` (nonce + candidate item ids of the missing ingredients); a client with quick shulker enabled can pull those ingredients out of shulker boxes and retry the craft
+- Session tokens work like easy place entities: regenerated on every hello, bound to the player UUID, cleaned up on disconnect and server stop
+
 ## Commands
 
 - `/carpet` — shows the addon name/version and categories (`DFT`)
@@ -69,6 +84,8 @@ Lets clients running [QuickCraft](https://modrinth.com/mod/quickcraft-yiyihehe) 
 - `/carpet inventorySyncInterval 100`
 - `/carpet inventorySyncAsync true` / `false`
 - `/carpet quickCraftEasyPlaceEntities true` / `false`
+- `/carpet quickCraftAutoCraft true` / `false`
+- `/carpet quickCraftAutoCraftWhitelist [boat, raft, minecart]` / `*`
 
 ## Build
 
@@ -78,11 +95,11 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/DFT-0.5.1.jar` (the mod id stays `carpet-addon`)
+Output: `build/libs/DFT-0.6.0.jar` (the mod id stays `carpet-addon`)
 
 ## License
 
-[GNU GPL v3.0](LICENSE) (GPL-3.0-only)
+[MIT License](LICENSE)
 
 The easy place entity protocol and implementation are ported from [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition) (MIT License, Copyright (c) 2026 halfkite)
 and [QuickCraft](https://github.com/qk-yiyihehe/quickcraft) (MIT License).

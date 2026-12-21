@@ -20,5 +20,14 @@
   "carpet.rule.quickCraftEasyPlaceEntities.desc": "允许装了 QuickCraft 的客户端按投影右键放置实体；服务端重新校验距离、实体数据与材料，成功生成时才扣除材料。",
   "carpet.rule.quickCraftEasyPlaceEntities.extra.0": "客户端需要 QuickCraft（投影功能还需要 Litematica），服务端只需本附属",
   "carpet.rule.quickCraftEasyPlaceEntities.extra.1": "客户端只有收到协议版本匹配且 enabled=true 的能力包后才会拦截实体右键",
-  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "服务端不接受客户端提供的材料描述：材料按实体 NBT 从玩家背包重新计算并合并等价物品"
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "服务端不接受客户端提供的材料描述：材料按实体 NBT 从玩家背包重新计算并合并等价物品",
+  "carpet.rule.quickCraftAutoCraft.name": "QuickCraft 自动合成",
+  "carpet.rule.quickCraftAutoCraft.desc": "允许客户端请求服务端按原版工作台配方合成缺少的材料（船、矿车等）；只有开启本规则的服务端才会回应。",
+  "carpet.rule.quickCraftAutoCraft.extra.0": "客户端只说明“要合成什么物品、做几次”，配方与材料全部由服务端按原版配方表重新校验并从背包扣除",
+  "carpet.rule.quickCraftAutoCraft.extra.1": "只支持原版形状/无序工作台配方；带容器返还物的配方（如奶桶类）会被拒绝，避免物品丢失",
+  "carpet.rule.quickCraftAutoCraft.extra.2": "单次最多合成 64 次，两次请求至少间隔 2 刻，nonce 一次性",
+  "carpet.rule.quickCraftAutoCraftWhitelist.name": "自动合成白名单",
+  "carpet.rule.quickCraftAutoCraftWhitelist.desc": "允许自动合成的物品列表；元素可为 *（全部）、完整物品 ID（minecraft:oak_boat）或关键字（匹配路径，如 boat、raft、minecart）。",
+  "carpet.rule.quickCraftAutoCraftWhitelist.extra.0": "默认 [boat, raft, minecart]：所有船/箱船/竹筏/箱筏与矿车",
+  "carpet.rule.quickCraftAutoCraftWhitelist.extra.1": "填 * 表示任意能用原版工作台配方合成的物品"
 }

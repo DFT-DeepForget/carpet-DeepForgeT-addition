@@ -53,7 +53,7 @@ public final class QuickCraftEntityPlacementServer {
     private static final int MAX_ENTITY_TREE_SIZE = 16;
     private static final int REQUEST_COOLDOWN_TICKS = 2;
     private static final int MAX_NONCES = 64;
-    private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+    private static final Map<UUID, Session> SESSIONS = new java.util.concurrent.ConcurrentHashMap<>();
 
     private QuickCraftEntityPlacementServer() {
     }
@@ -65,6 +65,12 @@ public final class QuickCraftEntityPlacementServer {
         boolean compatible = payload.version() == QuickLitematicaEntityPlacementPayloads.PROTOCOL_VERSION;
         String token = UUID.randomUUID().toString();
         Session session = new Session(token, compatible && CarpetAddonSettings.quickCraftEasyPlaceEntities);
+        // 重发 hello 不能清掉冷却/重放记录，否则客户端可以靠 hello 绕过 2 刻冷却并清空 nonce 记忆
+        Session previous = SESSIONS.get(player.getUUID());
+        if (previous != null) {
+            session.nonces.addAll(previous.nonces);
+            session.lastRequestTick = previous.lastRequestTick;
+        }
         SESSIONS.put(player.getUUID(), session);
         double reach = placementReach(player);
         ServerPlayNetworking.send(player, new QuickLitematicaEntityPlacementPayloads.CapabilityPayload(
@@ -95,15 +101,15 @@ public final class QuickCraftEntityPlacementServer {
             sendResult(player, payload.nonce(), "REPLAYED_REQUEST", "");
             return;
         }
-        if (session.nonces.size() >= MAX_NONCES) {
-            session.nonces.removeFirst();
-        }
-        session.nonces.add(payload.nonce());
         if (session.lastRequestTick != Long.MIN_VALUE
                 && tick - session.lastRequestTick < REQUEST_COOLDOWN_TICKS) {
             sendResult(player, payload.nonce(), "RATE_LIMITED", "");
             return;
         }
+        if (session.nonces.size() >= MAX_NONCES) {
+            session.nonces.removeFirst();
+        }
+        session.nonces.add(payload.nonce());
         session.lastRequestTick = tick;
 
         ServerLevel level = player.level();
@@ -321,7 +327,9 @@ public final class QuickCraftEntityPlacementServer {
                 "UUID", "UUIDMost", "UUIDLeast", "Pos", "Motion", "Rotation", "Passengers", "Dimension",
                 "Leash", "leash", "Owner", "OwnerUUID", "Thrower", "Attributes", "attributes",
                 "ActiveEffects", "active_effects", "Invulnerable", "NoAI", "Command", "LastOutput",
-                "SuccessCount", "DeathLootTable", "DeathLootTableSeed", "Offers", "Gossips"
+                "SuccessCount", "DeathLootTable", "DeathLootTableSeed", "Offers", "Gossips",
+                // 容器载具的战利品表：不清掉就等于给玩家刷任意战利品表
+                "LootTable", "LootTableSeed"
         )) {
             clean.remove(key);
         }
@@ -336,8 +344,13 @@ public final class QuickCraftEntityPlacementServer {
             clean.remove("PushZ");
         }
         if (path.equals("tnt_minecart") || path.equals("creeper")) {
+            // 1.21.11 起是 snake_case 小写键（fuse / explosion_power / explosion_speed_factor / explosion_radius）
             clean.remove("Fuse");
             clean.remove("ExplosionRadius");
+            clean.remove("explosion_radius");
+            clean.remove("fuse");
+            clean.remove("explosion_power");
+            clean.remove("explosion_speed_factor");
             clean.remove("ignited");
             clean.remove("powered");
         }
@@ -448,6 +461,11 @@ public final class QuickCraftEntityPlacementServer {
                 return false;
             }
         }
+        // 1.21.11 生物装备存在顶层 "equipment" 复合标签里（mainhand/offhand/head/chest/legs/feet/body/saddle）：
+        // 每件装备都要算进材料，否则等于白送装备
+        if (!appendEquipment(materials, nbt, level)) {
+            return false;
+        }
         int containerCapacity = containerCapacity(id, nbt);
         if (containerCapacity == Integer.MIN_VALUE
                 || !appendStoredItems(materials, nbt, "Items", level, containerCapacity)) {
@@ -459,6 +477,34 @@ public final class QuickCraftEntityPlacementServer {
             if (!appendEntityTreeMaterials(compoundAt(passengers, i), level, materials, depth + 1, count, player)) {
                 return false;
             }
+        }
+        return true;
+    }
+
+    private static boolean appendEquipment(List<ItemStack> materials, CompoundTag nbt, ServerLevel level) {
+        if (!nbt.contains("equipment")) {
+            return true;
+        }
+        if (!isTagOfType(nbt, "equipment", Tag.TAG_COMPOUND)) {
+            return false;
+        }
+        CompoundTag equipment = compoundValue(nbt, "equipment");
+        for (String slot : equipment.keySet()) {
+            Tag value = equipment.get(slot);
+            if (value == null) {
+                continue;
+            }
+            if (!(value instanceof CompoundTag itemTag)) {
+                return false;
+            }
+            if (itemTag.isEmpty()) {
+                continue;
+            }
+            ItemStack stack = parseItem(level, itemTag);
+            if (stack.isEmpty()) {
+                return false;
+            }
+            materials.add(stack);
         }
         return true;
     }

@@ -28,6 +28,9 @@ TODO.md
 *.local.md
 local-docs/
 
+# Third-party source checkout used for porting (own git repo, never published)
+/printer-fork/
+
 # OS
 Thumbs.db
 .DS_Store

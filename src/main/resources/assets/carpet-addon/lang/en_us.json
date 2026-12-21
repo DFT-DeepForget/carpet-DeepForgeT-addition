@@ -20,5 +20,14 @@
   "carpet.rule.quickCraftEasyPlaceEntities.desc": "Lets QuickCraft clients right-click to place entities from a Litematica projection. The server re-validates reach, entity data and materials, and only consumes materials when the entity is actually spawned.",
   "carpet.rule.quickCraftEasyPlaceEntities.extra.0": "The client needs QuickCraft (plus Litematica for projections); the server only needs this addon",
   "carpet.rule.quickCraftEasyPlaceEntities.extra.1": "The client only intercepts entity right-clicks after receiving a capability packet with a matching protocol version and enabled=true",
-  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "Materials described by the client are ignored: requirements are recomputed from the entity NBT against the player's inventory"
+  "carpet.rule.quickCraftEasyPlaceEntities.extra.2": "Materials described by the client are ignored: requirements are recomputed from the entity NBT against the player's inventory",
+  "carpet.rule.quickCraftAutoCraft.name": "QuickCraft Auto Craft",
+  "carpet.rule.quickCraftAutoCraft.desc": "Lets clients ask the server to craft missing materials (boats, minecarts, ...) with vanilla crafting-table recipes. Only a server running this rule answers.",
+  "carpet.rule.quickCraftAutoCraft.extra.0": "The client only says what item and how many times; recipes and ingredients are re-validated against the vanilla recipe manager and consumed from the inventory on the server",
+  "carpet.rule.quickCraftAutoCraft.extra.1": "Only vanilla shaped/shapeless crafting recipes are supported; recipes with crafting remainders (e.g. milk buckets) are rejected to avoid item loss",
+  "carpet.rule.quickCraftAutoCraft.extra.2": "At most 64 crafts per request, requests at least 2 ticks apart, single-use nonces",
+  "carpet.rule.quickCraftAutoCraftWhitelist.name": "Auto Craft Whitelist",
+  "carpet.rule.quickCraftAutoCraftWhitelist.desc": "Items allowed for auto crafting; entries may be * (everything), a full item id (minecraft:oak_boat) or a keyword matched against the item path (boat, raft, minecart).",
+  "carpet.rule.quickCraftAutoCraftWhitelist.extra.0": "Default [boat, raft, minecart]: all boats, chest boats, bamboo rafts and minecarts",
+  "carpet.rule.quickCraftAutoCraftWhitelist.extra.1": "* allows any item with a vanilla crafting-table recipe"
 }
