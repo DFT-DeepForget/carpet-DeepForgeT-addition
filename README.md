@@ -96,11 +96,15 @@ Carpet Mod 附属模组，适用于 Minecraft 1.21.11（Fabric）。模组 id：
 ./gradlew build
 ```
 
-产物：`build/libs/DFT-0.6.0.jar`（modid 仍是 `carpet-addon`）
+产物：`build/libs/DFT-0.6.0-beta.1.jar`（modid 仍是 `carpet-addon`）
+
+版本规则：未经联机实测的构建使用 `-beta.N` 预发布版本号，GitHub Release 标记为 prerelease；只有实测通过的版本才用正式版本号。
 
 ## 许可证
 
-[MIT License](LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX：`LicenseRef-MITNC-1.0`）
+
+MIT 式宽松许可，但明确排除 Anthropic, PBC 及其关联方（不授予其任何权利，并保留文本与数据挖掘的排除声明）。详见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
 
 轻松放置实体协议与实现移植自 [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition)（MIT License, Copyright (c) 2026 halfkite）
 与 [QuickCraft](https://github.com/qk-yiyihehe/quickcraft)（MIT License）。

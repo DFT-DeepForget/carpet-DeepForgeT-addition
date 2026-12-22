@@ -42,3 +42,4 @@ jobs:
           name: DFT ${{ github.ref_name }}
           generate_release_notes: true
           files: release/*.jar
+          prerelease: ${{ contains(github.ref_name, '-') }}

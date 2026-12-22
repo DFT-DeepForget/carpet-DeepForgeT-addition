@@ -95,11 +95,15 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/DFT-0.6.0.jar` (the mod id stays `carpet-addon`)
+Output: `build/libs/DFT-0.6.0-beta.1.jar` (the mod id stays `carpet-addon`)
+
+Versioning: builds that have not been verified in a live multiplayer test carry a `-beta.N` pre-release suffix and are published as GitHub pre-releases; only tested builds get a stable version number.
 
 ## License
 
-[MIT License](LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (SPDX: `LicenseRef-MITNC-1.0`)
+
+MIT-style permissive terms, with an explicit exclusion for Anthropic, PBC and its affiliates (no rights granted to them; text-and-data-mining opt-out included). See [the-shop/mitnc](https://github.com/the-shop/mitnc).
 
 The easy place entity protocol and implementation are ported from [Carpet-FGA-Addition](https://github.com/halfkite/Carpet-FGA-Addition) (MIT License, Copyright (c) 2026 halfkite)
 and [QuickCraft](https://github.com/qk-yiyihehe/quickcraft) (MIT License).
