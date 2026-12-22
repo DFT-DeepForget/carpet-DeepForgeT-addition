@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.example.carpetaddon"
-version = "0.6.0-beta.1"
+version = "0.6.0"
 
 // 产物文件名用附属简称 DFT（modid 仍是 fabric.mod.json 里的小写 carpet-addon）
 base {

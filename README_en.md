@@ -95,7 +95,7 @@ Requires JDK 25 (compiles to Java 21).
 ./gradlew build
 ```
 
-Output: `build/libs/DFT-0.6.0-beta.1.jar` (the mod id stays `carpet-addon`)
+Output: `build/libs/DFT-0.6.0.jar` (the mod id stays `carpet-addon`)
 
 Versioning: builds that have not been verified in a live multiplayer test carry a `-beta.N` pre-release suffix and are published as GitHub pre-releases; only tested builds get a stable version number.
 
